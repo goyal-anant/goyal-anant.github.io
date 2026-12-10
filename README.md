@@ -21,7 +21,7 @@ a thin wrapper that sets that up via `RUBYOPT` before calling Jekyll.
 ## Content
 
 - `_posts/` — blog posts
-- `_rants/` — rants
+- `_soliloquy/` — soliloquy (short opinion pieces, linked from the top of the blog page)
 - `_research/` — research
 - `_data/books.yml` — bookshelf entries (`bin/add-books` syncs them with the
   Obsidian note; run it with `--dry-run` first, add `--refresh` to recheck

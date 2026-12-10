@@ -16,9 +16,9 @@ private_url: "https://anantgo.pages.dev"
 reactions_url: "https://reactions.anantnug.workers.dev"
 
 collections:
-  rants:
-    output: false # rants hidden for now; set true (and see rant.md, nav.html, search.json) to bring back
-    permalink: /rant/:path/
+  soliloquy:
+    output: true # listed on /soliloquy/, linked from the top of /blog/ (no nav item of its own)
+    permalink: /soliloquy/:path/
   research:
     output: true
     permalink: /research/:path/
@@ -43,7 +43,7 @@ defaults:
       layout: post
   - scope:
       path: ""
-      type: rants
+      type: soliloquy
     values:
       layout: post
   - scope:

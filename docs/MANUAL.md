@@ -43,19 +43,20 @@ body, save.
 
 **Remove:** delete the file.
 
-## 4. Add / edit / remove a rant
+## 4. Add / edit / remove a soliloquy
 
-Rants live in `_rants/`.
+Soliloquy entries live in `_soliloquy/` (create the folder for the first one).
+The "Go to Soliloquy" link on the blog page shows only once there is at least one.
 
-**Add:** create a file in `_rants/` — **the filename must NOT be
+**Add:** create a file in `_soliloquy/` — **the filename must NOT be
 date-prefixed** (unlike posts). Put the date in the front matter instead:
 
 ```markdown
 ---
-title: "Your Rant Title"
+title: "Your Soliloquy Title"
 date: 2026-09-10
 ---
-Your rant body in Markdown.
+Your soliloquy body in Markdown.
 ```
 
 **Edit:** open the file, change front matter or body, save.
@@ -155,7 +156,7 @@ Ditched entries are written as `title: "Old → New"` with the reason as `note`.
 
 ## 7. Edit a static page
 
-`about.md`, `index.md`, `blog.md`, `bookshelf.md`, `music.md`, `picks.md`, `rant.md`, `research.md`
+`about.md`, `index.md`, `blog.md`, `bookshelf.md`, `music.md`, `picks.md`, `research.md`, `soliloquy.md`
 at the repo root are the site's fixed pages. Open the one you want, edit the
 content below the `---` front matter block, save. Don't touch the front
 matter (`layout`, `title`, `permalink`) unless you mean to change the page's
@@ -180,9 +181,9 @@ URL or template.
    <li><a href="{{ '/pagename/' | relative_url }}" {% if page.url contains '/pagename' %}class="active"{% endif %}>Page Name</a></li>
    ```
 
-## 9. Add a new content-type section (like rants or research)
+## 9. Add a new content-type section (like soliloquy or research)
 
-This mirrors how the rants and research sections were set up.
+This mirrors how the soliloquy and research sections were set up.
 
 1. **Create the collection folder**: `_pagename/` (e.g. `_talks/`).
 
@@ -206,11 +207,11 @@ This mirrors how the rants and research sections were set up.
          layout: post
    ```
 
-   (Use `layout: post` if each item is a post-like write-up, like rants; use
+   (Use `layout: post` if each item is a post-like write-up, like soliloquy; use
    a different layout if it needs its own template.)
 
 4. **Create items** in `_pagename/*.md` with whatever front matter fields
-   you need (follow the rants/research examples above).
+   you need (follow the soliloquy/research examples above).
 
 5. **Create a landing page** at the repo root, `pagename.md`, that lists
    the items — reuse the `post-list.html` include if it's a simple

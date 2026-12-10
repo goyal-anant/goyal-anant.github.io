@@ -9,12 +9,10 @@ permalink: /search.json
   {% capture hi_body %}{% if post.hindi %}{% include hindi.html doc=post %}{% else %}{{ post.content }}{% endif %}{% endcapture %}
   {"title": {{ post.title | jsonify }}, "title_hi": {{ post.title_hi | default: post.title | jsonify }}, "url": {{ post.url | relative_url | jsonify }}, "section": "Blog", "section_hi": "ब्लॉग", "body": {{ post.subtitle | append: ' ' | append: post.content | strip_html | normalize_whitespace | jsonify }}, "body_hi": {{ post.subtitle_hi | default: post.subtitle | append: ' ' | append: hi_body | strip_html | normalize_whitespace | jsonify }}}
 {% endfor %}
-{% comment %} Rants hidden for now.
-{% for rant in site.rants %}
+{% for item in site.soliloquy %}
   {% unless first %},{% endunless %}{% assign first = false %}
-  {"title": {{ rant.title | jsonify }}, "url": {{ rant.url | relative_url | jsonify }}, "section": "Rant", "body": {{ rant.content | strip_html | normalize_whitespace | jsonify }}}
+  {"title": {{ item.title | jsonify }}, "title_hi": {{ item.title_hi | default: item.title | jsonify }}, "url": {{ item.url | relative_url | jsonify }}, "section": "Soliloquy", "section_hi": "स्वगत", "body": {{ item.content | strip_html | normalize_whitespace | jsonify }}}
 {% endfor %}
-{% endcomment %}
 {% for item in site.research %}
   {% unless first %},{% endunless %}{% assign first = false %}
   {% capture hi_body %}{% if item.hindi %}{% include hindi.html doc=item %}{% else %}{{ item.content }}{% endif %}{% endcapture %}
@@ -33,7 +31,7 @@ permalink: /search.json
   {"title": {{ pick.title | jsonify }}, "url": {{ '/picks/' | relative_url | jsonify }}, "section": "Picks", "body": {{ pick.section | append: ' ' | append: pick.note | jsonify }}}
 {% endfor %}
 {% comment %} Section pages only list items already indexed above, so index just their title. {% endcomment %}
-{% assign listing_pages = "/blog/,/bookshelf/,/music/,/picks/,/rant/,/research/" | split: "," %}
+{% assign listing_pages = "/blog/,/bookshelf/,/music/,/picks/,/research/,/soliloquy/" | split: "," %}
 {% for p in site.html_pages %}
   {% if p.title %}
     {% unless first %},{% endunless %}{% assign first = false %}

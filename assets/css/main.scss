@@ -849,6 +849,11 @@ html:has([data-sections]) { scroll-padding-top: calc(var(--header-h, 0px) + 3rem
   font-size: 0.9rem;
 }
 
+/* blog and soliloquy pages: a small link to the other list, top right */
+.blog-switch { margin: 0 0 0.75rem; text-align: right; font-size: 0.9rem; }
+.blog-switch a { color: var(--muted); text-decoration: none; }
+.blog-switch a:hover { color: var(--link); }
+
 .shelf-hint {
   margin: 0 0 1rem;
   color: var(--muted);
