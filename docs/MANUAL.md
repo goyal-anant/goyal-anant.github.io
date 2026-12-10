@@ -46,7 +46,6 @@ body, save.
 ## 4. Add / edit / remove a soliloquy
 
 Soliloquy entries live in `_soliloquy/` (create the folder for the first one).
-The "Go to Soliloquy" link on the blog page shows only once there is at least one.
 
 **Add:** create a file in `_soliloquy/` — **the filename must NOT be
 date-prefixed** (unlike posts). Put the date in the front matter instead:
