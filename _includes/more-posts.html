@@ -8,7 +8,7 @@
 <nav class="more-posts" aria-labelledby="more-posts-h">
   <div class="more-posts-head">
     <h2 id="more-posts-h">{% include t.html en=heading_en hi=heading_hi %}</h2>
-    <a class="more-posts-all" href="{{ '/blog/' | relative_url }}">{% include t.html en="All posts" hi="सारी पोस्ट" %} &rarr;</a>
+    <a class="more-posts-all" href="{{ '/blog/' | relative_url }}">{% include t.html en="All posts" hi="सारी पोस्ट" %}{% include arrow.html %}</a>
   </div>
   <div class="more-posts-grid">
     {% for post in others limit: 2 %}

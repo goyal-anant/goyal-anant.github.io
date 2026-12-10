@@ -233,6 +233,20 @@ This mirrors how the soliloquy and research sections were set up.
 Restart `bin/jekyll serve` after changing `_config.yml` (config changes
 aren't picked up by the watcher).
 
+## 9b. Arrows, icons and alignment
+
+The site font (Sorts Mill Goudy) has no arrow characters, so a typed `→`
+borrows another font and sits too high. Use the drawn arrow instead:
+`{% include arrow.html %}` in pages and layouts (`dir="left"` or `dir="down"`
+to turn it), and `window.arrow()` (or `arrow('left')`) in scripts. Numbers
+are full height across the site; a CSS rule that sets `font-variant-numeric`
+must include `lining-nums`, or its digits go old-style and sit low.
+
+`bin/check-alignment` checks both, and runs on every commit through
+`.githooks/pre-commit`. It can't see everything, so after any visual change
+zoom in on arrows, icons, pills and buttons in the browser, in English and
+Hindi, light and dark.
+
 ## 10. Commit and deploy
 
 ```

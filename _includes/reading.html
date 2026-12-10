@@ -123,7 +123,7 @@
       boxes.forEach(function (b) {
         if (!b.contains(h)) return;
         b.insertAdjacentHTML('afterbegin', '<p class="section-resume"><a href="#' + h.id + '"><span class="section-resume-label">' +
-          t('Continue where you left off:', 'जहाँ छोड़ा था वहीं से पढ़ें:') + '</span> ' + h.textContent + ' &darr;</a></p>');
+          t('Continue where you left off:', 'जहाँ छोड़ा था वहीं से पढ़ें:') + '</span> ' + h.textContent + arrow('down') + '</a></p>');
       });
     }
     update();
@@ -152,7 +152,7 @@
       dlg.className = 'ref-drawer';
       dlg.setAttribute('aria-labelledby', h.id);
       dlg.innerHTML = '<div class="ref-drawer-head"><span class="references-count">' + n + '</span>' +
-        '<button type="button" class="ref-close" aria-label="' + (hi ? 'बंद करें' : 'Close') + '">&times;</button></div>' +
+        '<button type="button" class="ref-close" aria-label="' + (hi ? 'बंद करें' : 'Close') + '"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button></div>' +
         '<div class="ref-drawer-body" tabindex="-1" autofocus></div>'; // focus lands on the list, so arrow keys scroll it
       fn.parentNode.insertBefore(dlg, hr || (h.parentNode ? h : fn));
       // the button joins Share and Reply in the row at the end of the post, shown with its own language
@@ -226,7 +226,7 @@
       var body = li.cloneNode(true);
       body.querySelectorAll('.reversefootnote').forEach(function (r) { r.remove(); });
       pop.innerHTML = '<span class="ref-pop-n">' + a.textContent + '</span>' + body.innerHTML +
-        '<a class="ref-pop-all" href="' + a.hash + '">' + t('All references', 'सभी संदर्भ') + ' &rarr;</a>';
+        '<a class="ref-pop-all" href="' + a.hash + '">' + t('All references', 'सभी संदर्भ') + arrow() + '</a>';
       from = a;
       if (!pop.matches(':popover-open')) pop.showPopover();
       place();

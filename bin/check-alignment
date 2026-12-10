@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Catches the two things that kept putting marks off-centre on this site:
+#  1. a text arrow (→ ← ↑ ↓ ↩, or &rarr; and friends) in a page or script. Sorts Mill Goudy has no arrows, so
+#     the browser borrows them from another font and they sit too high. Use {% include arrow.html %} in
+#     templates (dir="left" or dir="down" to turn it) and window.arrow() in scripts.
+#  2. a font-variant-numeric rule without lining-nums. The body asks for full-height digits; any rule that sets
+#     font-variant-numeric again replaces that, so without lining-nums its digits drop to old-style and sit low.
+#     Browsers do this to list numbers on their own; the ::marker rule in main.scss undoes it.
+# Figures (_includes/<folder>/, assets/js/<folder>/) are skipped: their labels use the system font, which has arrows.
+# Comments are skipped, and so is a line marked alignment-ok (e.g. one that swaps a typed arrow for the drawn one). This only finds these two; still zoom in on every change in the browser.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+python3 - <<'PY'
+import re, pathlib, sys
+files = [*pathlib.Path('_layouts').glob('*.html'), *pathlib.Path('_includes').glob('*.html'),
+         *pathlib.Path('.').glob('*.md'), *pathlib.Path('.').glob('*.html'), *pathlib.Path('assets/js').glob('*.js')]
+arrow = re.compile(r'[←→↑↓↩↪⇢⟵⟶]|&(?:[lrud]arr|hookleftarrow|crarr);|&#(?:8592|8593|8594|8595|8617);')
+comment = re.compile(r'\{%-? *comment *-?%\}.*?\{%-? *endcomment *-?%\}|/\*.*?\*/|<!--.*?-->|(?<!:)//.*', re.S)
+bad = []
+for f in files:
+    raw = f.read_text()
+    text = comment.sub(lambda m: re.sub(r'[^\n]', ' ', m.group()), raw)
+    for n, (line, orig) in enumerate(zip(text.splitlines(), raw.splitlines()), 1):
+        if arrow.search(line) and 'alignment-ok' not in orig:
+            bad.append(f'{f}:{n}: text arrow; use {{% include arrow.html %}} or window.arrow()')
+css = re.sub(r'/\*.*?\*/', lambda m: re.sub(r'[^\n]', ' ', m.group()), pathlib.Path('assets/css/main.scss').read_text(), flags=re.S)
+for n, line in enumerate(css.splitlines(), 1):
+    for v in re.findall(r'font-variant-numeric:\s*([^;}]+)', line):
+        if 'lining-nums' not in v and v.strip() not in ('normal', 'inherit'):
+            bad.append(f'assets/css/main.scss:{n}: font-variant-numeric without lining-nums')
+print('\n'.join(bad) if bad else 'alignment check: ok')
+sys.exit(1 if bad else 0)
+PY

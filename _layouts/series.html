@@ -34,6 +34,6 @@ layout: default
     if (!id) return;
     a.hash = id;
     a.classList.add('diptych-started');
-    a.querySelector('.diptych-meta').insertAdjacentHTML('afterend', '<span class="diptych-resume">' + t('Continue where you left off', 'जहाँ छोड़ा था वहीं से पढ़ें') + ' &rarr;</span>');
+    a.querySelector('.diptych-meta').insertAdjacentHTML('afterend', '<span class="diptych-resume">' + t('Continue where you left off', 'जहाँ छोड़ा था वहीं से पढ़ें') + arrow() + '</span>');
   });
 </script>

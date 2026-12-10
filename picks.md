@@ -8,6 +8,7 @@ permalink: /picks/
 <p class="shelf-hint" lang="en">These are the things I use and would tell a friend to try, each with a line on why. It is a rough list and it will keep changing; whatever didn't survive goes to 'Ditched' at the bottom. Books and songs have their own pages: the <a href="{{ '/bookshelf/' | relative_url }}">bookshelf</a> and <a href="{{ '/music/' | relative_url }}">music</a>.</p>
 <p class="shelf-hint" lang="hi">ये वो चीज़ें हैं जो मैं इस्तेमाल करता हूँ और किसी दोस्त को भी आज़माने को कहूँगा, हर एक के साथ एक लाइन कि क्यों। ये एक कच्ची लिस्ट है और बदलती रहेगी; जो टिक नहीं पाया वो नीचे 'छोड़ दिए' में चला जाता है। किताबों और गानों के अपने पेज हैं: <a href="{{ '/bookshelf/' | relative_url }}">किताबें</a> और <a href="{{ '/music/' | relative_url }}">म्यूज़िक</a>।</p>
 
+{% capture arrow %}{% include arrow.html %} {% endcapture %}{% comment %} "Chrome → Brave" in _data/picks.yml: the typed arrow sits too high, so it is drawn {% endcomment %}
 {% assign sections = "watch:Watch:देखने लायक,research:Research kit:रिसर्च का सामान,apps:Mac apps:Mac ऐप्स,gadgets:Gadgets:गैजेट्स,ditched:Ditched:छोड़ दिए" | split: "," %}
 {% for section in sections %}
 {% assign parts = section | split: ":" %}{% assign label_en = parts[1] %}{% assign label_hi = parts[2] %}
@@ -32,7 +33,8 @@ permalink: /picks/
 <ul class="post-list pick-list">
 {% for pick in picks %}
   <li>
-    {% if pick.link %}<a href="{{ pick.link | escape }}" target="_blank" rel="noopener">{{ pick.title | escape }}</a>{% else %}<span>{{ pick.title | escape }}</span>{% endif %}
+    {% capture title %}{{ pick.title | escape | replace: " → ", arrow }}{% endcapture %}{% comment %} alignment-ok {% endcomment %}
+    {% if pick.link %}<a href="{{ pick.link | escape }}" target="_blank" rel="noopener">{{ title }}</a>{% else %}<span>{{ title }}</span>{% endif %}
     <span class="project-summary">{% assign note_en = pick.note | escape %}{% assign note_hi = pick.note_hi | escape %}{% include t.html en=note_en hi=note_hi %}</span>
   </li>
 {% endfor %}

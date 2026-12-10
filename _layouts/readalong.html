@@ -45,8 +45,8 @@ layout: default
   {% if sec %}<label class="readalong-done"><input type="checkbox" data-done="{{ page.url }}"> I have worked through §{{ sec.n }}</label>{% endif %}
   {% if chapter %}
   <nav class="readalong-pager" aria-label="Sections">
-    {% if before %}<a rel="prev" href="{{ base | append: before[0] | append: '/' | relative_url }}"><span>&larr; {{ before[1] }}</span>{{ before[2] }}</a>{% endif %}
-    {% if after %}<a rel="next" href="{{ base | append: after[0] | append: '/' | relative_url }}"{% if after[2] == 'Cheat sheet' %} class="readalong-pager-sheet"{% endif %}><span>{{ after[1] }} &rarr;</span>{{ after[2] }}</a>{% endif %}
+    {% if before %}<a rel="prev" href="{{ base | append: before[0] | append: '/' | relative_url }}"><span>{% include arrow.html dir="left" %}{{ before[1] }}</span>{{ before[2] }}</a>{% endif %}
+    {% if after %}<a rel="next" href="{{ base | append: after[0] | append: '/' | relative_url }}"{% if after[2] == 'Cheat sheet' %} class="readalong-pager-sheet"{% endif %}><span>{{ after[1] }}{% include arrow.html %}</span>{{ after[2] }}</a>{% endif %}
   </nav>
   {% endif %}
   <div class="post-actions">

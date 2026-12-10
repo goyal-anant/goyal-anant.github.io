@@ -37,6 +37,9 @@
   {% endif %}
 </head>
 <body class="layout-{{ page.layout }}">
+  {% comment %} The site font has no arrows, so a text → borrows a fallback font and sits too high; every arrow uses this one shape instead (_includes/arrow.html) {% endcomment %}
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 16 10"><path d="M1 5h13M10 1.5 14 5l-4 3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+  <script>window.arrow = function (dir) { return '<svg class="arrow' + (dir ? ' arrow-' + dir : '') + '" aria-hidden="true"><use href="#i-arrow"/></svg>'; };</script>
   <header class="site-header">
     {% capture name %}{% assign letters = site.title | split: '' %}{% for c in letters %}{% if c == ' ' %} {% else %}<span lang="en">{{ c }}</span>{% endif %}{% endfor %}{% assign letters = site.title_hi_letters | split: '|' %}{% for c in letters %}{% if c == ' ' %}<span lang="hi">&nbsp;</span>{% else %}<span lang="hi">{{ c }}</span>{% endif %}{% endfor %}{% endcapture %}
     {% if page.layout == 'home' %}<span class="site-mark">{{ name }}</span>{% else %}<a class="site-mark" href="{{ '/' | relative_url }}">{{ name }}</a>{% endif %}

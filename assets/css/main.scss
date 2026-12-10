@@ -86,10 +86,13 @@ body {
   font-family: var(--font-text), var(--font-hindi);
   font-size: 1.12rem;
   line-height: 1.55;
-  /* full-height digits, so numbers in the text match the ones in inline maths */
+  /* full-height digits, so numbers in the text match the ones in inline maths. Any rule that sets
+     font-variant-numeric again must repeat lining-nums, or the digits go back to old-style and sit low */
   font-variant-numeric: lining-nums;
   border-left: var(--strip-w) solid var(--strip);
 }
+/* browsers give list numbers tabular-nums of their own, which drops lining-nums and makes them old-style */
+::marker { font-variant-numeric: lining-nums tabular-nums; }
 
 body.layout-home {
   border-left: none;
@@ -441,6 +444,10 @@ body.layout-home {
 .post { overflow-wrap: break-word; }
 /* a footnote cited several times gets one ↩, which returns to wherever the reader came from */
 .reversefootnote + .reversefootnote { display: none; }
+/* kramdown writes the back-link as a text ↩, which the site font lacks, so it sits too high: draw it instead */
+.reversefootnote { display: inline-block; width: 0.85rem; height: 0.65rem; font-size: 0; vertical-align: middle; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M14.5 1.5v3a3 3 0 0 1-3 3H2M5.5 4 2 7.5 5.5 11' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M14.5 1.5v3a3 3 0 0 1-3 3H2M5.5 4 2 7.5 5.5 11' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 /* "Keep reading" cards at the end of a post (see _includes/more-posts.html) */
 .more-posts { margin: 2.5rem 0 1rem; }
 .more-posts-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
@@ -497,7 +504,8 @@ body.layout-home {
 .series-nav-cover { color: var(--muted); text-decoration: none; }
 .series-nav-cover:hover { color: var(--link); }
 .series-nav-parts { display: inline-flex; gap: 0.35rem; }
-.series-nav-parts a { padding: 0.1rem 0.6rem; border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); border-radius: 999px; color: var(--muted); text-decoration: none; }
+.series-nav-parts a { padding: calc(0.1rem + 0.12em) 0.6rem calc(0.1rem - 0.12em); /* capitals sit high in the line box; this evens the space above and below */ border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); border-radius: 999px; color: var(--muted); text-decoration: none; }
+html[lang="hi"] .series-nav-parts a { padding: calc(0.1rem + 0.07em) 0.6rem calc(0.1rem - 0.07em); } /* Devanagari sits lower than capitals */
 .series-nav-parts a:hover { color: var(--link); border-color: var(--link); }
 .series-nav-parts a[aria-current] { background: var(--art-maroon); border-color: var(--art-maroon); color: #fff; }
 /* the end of a post: a brush mark, then reactions on the left and Share, Reply and References on the right,
@@ -574,7 +582,8 @@ html:has(dialog.ref-drawer[open]) { overflow: hidden; }
 }
 .ref-drawer-head h2 { margin: 0; font-size: 1.35rem; }
 .references-count { color: var(--muted); font-size: 0.9rem; }
-.ref-close { margin-left: auto; padding: 0 0.25rem; border: none; background: none; color: var(--muted); font: inherit; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.ref-close { align-self: center; display: flex; margin-left: auto; padding: 0.25rem; border: none; background: none; color: var(--muted); cursor: pointer; }
+.ref-close svg { width: 0.95rem; height: 0.95rem; }
 .ref-close:hover, .ref-close:focus-visible { color: var(--fg); }
 .ref-drawer-body { position: relative; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0.5rem 1.5rem 2.5rem; font-size: 0.92rem; }
 .ref-drawer-body .footnotes ol { padding-left: 1.6rem; }
@@ -655,7 +664,7 @@ html:has(dialog.ref-drawer[open]) { overflow: hidden; }
   padding: 0;
   font: inherit;
   font-size: 0.9rem;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums; /* old-style 14 sits lower than 8 */
   color: var(--muted);
   background: none;
   border: 0;
@@ -822,6 +831,13 @@ html:has([data-sections]) { scroll-padding-top: calc(var(--header-h, 0px) + 3rem
   .profile-photo { width: 100px; height: 100px; margin-left: 1rem; }
 }
 
+/* the one arrow (_includes/arrow.html, window.arrow): vertical-align: middle puts its centre on the middle of the
+   lowercase letters, where a text → would sit if the font had one */
+.arrow { width: 0.95em; height: 0.6em; margin-left: 0.3em; vertical-align: middle; overflow: visible; }
+.arrow-left { margin: 0 0.3em 0 0; transform: scaleX(-1); }
+:where(html[lang="hi"]) .arrow { position: relative; top: -0.07em; } /* Devanagari letters sit a little higher than English lowercase */
+.arrow-down { position: relative; top: -0.12em; transform: rotate(90deg); } /* standing upright it spans base to cap height, so centre it there */
+
 .post-list {
   list-style: none;
   margin: 0;
@@ -840,7 +856,7 @@ html:has([data-sections]) { scroll-padding-top: calc(var(--header-h, 0px) + 3rem
   font-size: 0.85rem;
   white-space: nowrap;
 }
-.post-list .post-sep { color: var(--muted); }
+.post-list .post-sep { position: relative; top: -0.1em; color: var(--muted); } /* » sits on the lowercase letters; this lifts it halfway to the middle of the digits beside it */
 /* picks: a note wraps under its title instead of squeezing it */
 .pick-list li { display: block; }
 .pick-list li > :first-child { margin-right: 0.5rem; white-space: nowrap; }
@@ -1312,13 +1328,14 @@ button.vinyl:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 
 /* read-along pages (_layouts/readalong.html, _includes/readalong/contents.html) */
 .readalong-crumb a { color: inherit; }
-.readalong-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.readalong-n { color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
 h1 .readalong-n { margin-right: 0.15em; }
 .readalong-done { display: flex; align-items: center; gap: 0.5rem; margin-top: 2.5rem; color: var(--muted); font-size: 0.95rem; cursor: pointer; }
 .readalong-done input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--art-maroon); }
 .readalong-pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
 .readalong-pager a { display: flex; flex-direction: column; gap: 0.15rem; max-width: 48%; color: var(--fg); text-decoration: none; line-height: 1.3; }
 .readalong-pager a span { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.04em; }
+.readalong-pager .arrow { position: relative; top: -0.12em; } /* beside "§2.2", all full-height digits, centre on them */
 .readalong-pager a[rel="next"] { margin-left: auto; text-align: right; }
 .readalong [data-sections] > h3 { font-size: 1.4rem; font-weight: normal; margin: 2.75rem 0 0.5rem; }
 .readalong-pager a:hover, .readalong-pager a:focus-visible { color: var(--link); }
@@ -1396,7 +1413,7 @@ h1 .readalong-n { margin-right: 0.15em; }
 .ra-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; margin-bottom: 0.75rem; }
 .ra-slider { display: flex; align-items: center; gap: 0.5rem; }
 .ra-slider input { width: 7.5rem; accent-color: var(--accent); }
-.ra-slider output { min-width: 3.6rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.ra-slider output { min-width: 3.6rem; font-variant-numeric: lining-nums tabular-nums; color: var(--muted); }
 .ra-check { display: flex; align-items: center; gap: 0.3rem; color: var(--muted); } .ra-check input { accent-color: var(--accent); }
 .ra-toggle { display: inline-flex; border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); border-radius: 6px; overflow: hidden; }
 .ra-toggle button { font: inherit; padding: 0.25rem 0.7rem; border: 0; background: none; color: var(--muted); cursor: pointer; }
@@ -1418,7 +1435,7 @@ h1 .readalong-n { margin-right: 0.15em; }
 .ra-pattern-note { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.8rem; text-align: center; }
 .ra-pattern-cut p { margin: 0 0 0.2rem; text-align: center; color: var(--muted); }
 .ra-pattern-cut svg { display: block; width: 100%; max-width: 320px; margin: 0 auto; overflow: visible; }
-.ra-readout { margin: 0 auto; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ra-readout { margin: 0 auto; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
 .ra-readout th, .ra-readout td { padding: 0.2rem 0.8rem; text-align: right; font-weight: normal; }
 .ra-readout tbody th { text-align: left; color: var(--muted); }
 .ra-readout caption { caption-side: bottom; padding-top: 0.4rem; color: var(--muted); font-size: 0.8rem; }
