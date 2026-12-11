@@ -1,5 +1,5 @@
 // Reaction counts for blog posts: GET returns a post's counts, POST adds one reaction.
-const KINDS = ["like", "heart", "insightful"];
+const KINDS = ["like", "heart", "insightful", "upvote"]; // upvote: soliloquy entries
 const ORIGINS = ["https://anantnug.com", "https://anantgo.pages.dev"];
 // post and soliloquy paths only, e.g. /blog/2026/09/26/why-is-an-apple-red/, plus one optional segment for a series part
 // (/blog/.../what-makes-us-look-different/part-1/); the last part is whatever Jekyll
