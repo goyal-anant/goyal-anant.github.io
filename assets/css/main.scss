@@ -465,6 +465,20 @@ body.layout-home {
   .more-post:only-child img { margin-bottom: 0.5rem; }
 }
 .more-posts-all { font-size: 0.9rem; white-space: nowrap; }
+/* on a soliloquy, "Keep reading" has two labelled shelves: short pieces as text cards, then an essay as a picture card */
+.more-posts-split > h2 { margin-bottom: 1.4rem; }
+.more-shelf + .more-shelf { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); }
+.more-shelf .more-posts-head { margin-bottom: 0.9rem; }
+.more-shelf-name { margin: 0; font-size: 1rem; font-weight: normal; font-variant: small-caps; letter-spacing: 0.08em; color: var(--art-maroon); }
+/* the dark theme's maroon is too dim for small text on the dark background: a lighter rose, about 5:1 contrast */
+[data-theme="dark"] .more-shelf-name { color: #d0767b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .more-shelf-name { color: #d0767b; } }
+.more-shelf-name i { margin-left: 0.5rem; font-variant: normal; letter-spacing: 0; font-size: 0.82rem; color: var(--muted); }
+.more-solos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; }
+.more-solo { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.1rem 0 0.1rem 1rem; border-left: 2px solid color-mix(in srgb, var(--art-maroon) 55%, transparent); color: var(--fg); text-decoration: none; transition: border-color 0.2s; }
+.more-solo:hover, .more-solo:focus-visible { border-left-color: var(--art-maroon); }
+.more-solo:hover .more-post-title, .more-solo:focus-visible .more-post-title { color: var(--link); }
+.more-solo-open { color: var(--muted); font-size: 0.95rem; font-style: italic; line-height: 1.5; }
 .more-post { display: flex; flex-direction: column; gap: 0.3rem; color: var(--fg); text-decoration: none; }
 .more-post img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin: 0 0 0.5rem; border-radius: 8px; transition: transform 0.3s ease, box-shadow 0.3s ease; }
 .more-post:hover img, .more-post:focus-visible img { transform: translateY(-3px); box-shadow: 0 8px 20px color-mix(in srgb, #000 15%, transparent); }

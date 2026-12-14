@@ -1,0 +1,11 @@
+{% comment %} one picture card of "Keep reading" (see more-posts.html) {% endcomment %}
+{% assign card = include.post %}
+{% comment %} same numbers as the post's own header: English from its body, Hindi from its Hindi body {% endcomment %}
+{% capture min %}{% if card.layout == "series" %}{% include series-readtime.html series=card.series %}{% else %}{% assign post_html = card.content | markdownify %}{% include readtime.html html=post_html %}{% endif %}{% endcapture %}
+{% if card.hindi %}{% capture post_hi %}{% include hindi.html doc=card %}{% endcapture %}{% capture min_hi %}{% include readtime.html html=post_hi %}{% endcapture %}{% else %}{% assign min_hi = min %}{% endif %}
+<a class="more-post" href="{{ card.url | relative_url }}">
+  {% if card.image %}<img src="{{ card.image | relative_url }}" alt="" loading="lazy">{% endif %}
+  <span class="more-post-title">{% include t.html en=card.title hi=card.title_hi %}</span>
+  {% if card.subtitle %}<span class="more-post-sub">{% include t.html en=card.subtitle hi=card.subtitle_hi %}</span>{% endif %}
+  <span class="more-post-meta">{% include date.html date=card.date %} &middot; <span lang="en">{{ min | strip }} min read</span><span lang="hi">{{ min_hi | strip }} मिनट</span></span>
+</a>
