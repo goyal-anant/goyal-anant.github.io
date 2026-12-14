@@ -1,0 +1,6 @@
+{% comment %} Essays | Soliloquy switch at the top of /blog/ and /soliloquy/ {% endcomment %}
+{% assign solo = false %}{% if page.url contains '/soliloquy' %}{% assign solo = true %}{% endif %}
+<nav class="blog-tabs" aria-label="Blog sections">
+  <a href="{{ '/blog/' | relative_url }}"{% unless solo %} class="on" aria-current="page"{% endunless %}><b>{% include t.html en="Essays" hi="निबंध" %}</b><i>{% include t.html en="long reads" hi="लंबे लेख" %}</i></a>
+  <a href="{{ '/soliloquy/' | relative_url }}"{% if solo %} class="on" aria-current="page"{% endif %}><b>{% include t.html en="Soliloquy" hi="स्वगत" %}</b><i>{% include t.html en="short and personal" hi="छोटे और निजी" %}</i></a>
+</nav>

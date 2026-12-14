@@ -881,9 +881,12 @@ html:has([data-sections]) { scroll-padding-top: calc(var(--header-h, 0px) + 3rem
 }
 
 /* blog and soliloquy pages: a small link to the other list, top right */
-.blog-switch { margin: 0 0 0.75rem; text-align: right; font-size: 0.9rem; }
-.blog-switch a { color: var(--muted); text-decoration: none; }
-.blog-switch a:hover { color: var(--link); }
+.blog-tabs { display: flex; gap: 2.4rem; margin: 0 0 1.4rem; }
+.blog-tabs a { display: flex; flex-direction: column; gap: 0.15rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.blog-tabs a:hover, .blog-tabs a.on { color: var(--fg); }
+.blog-tabs b { font-weight: normal; font-size: 1.15rem; font-variant: small-caps; letter-spacing: 0.06em; }
+.blog-tabs a.on b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
+.blog-tabs i { font-size: 0.82rem; opacity: 0.85; }
 
 .shelf-hint {
   margin: 0 0 1rem;
