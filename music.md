@@ -11,7 +11,7 @@ permalink: /music/
     <p lang="en" data-keep>With your own hand you drove the knife, then wore a face so innocent;<br>on your own shoulders now, my killer, you carry me to my grave.</p>
   </blockquote>
   <button class="epigraph-play" type="button" data-src="{{ '/assets/audio/gardashon-couplet.m4a' | relative_url }}" aria-pressed="false"><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>{% include t.html en="Hear NFAK sing it" hi="नुसरत साहब की आवाज़ में सुनो" %}</button>
-  <footer>{% include t.html en="Nusrat Fateh Ali Khan, <cite>Gardishon Ke Hain Maare Hue</cite>" hi="नुसरत फ़तेह अली ख़ान, <cite>गर्दिशों के हैं मारे हुए</cite>" %}</footer>
+  <footer>{% include t.html en="Nasir Nizami, <cite>Gardishon Ke Hain Maare Hue</cite>, sung by Nusrat Fateh Ali Khan" hi="नासिर निज़ामी, <cite>गर्दिशों के हैं मारे हुए</cite>, नुसरत फ़तेह अली ख़ान की आवाज़ में" %}</footer>
 </figure>
 
 <p class="shelf-hint" lang="en">These are the songs I keep going back to: some for the lyrics, some for the voice, and some for reasons I can't put in words. It is a rough list and it will keep changing, the way taste does. Press a record to hear a preview and press it again to pause; to hear the full song, press its title. The music speaks for itself :)</p>
